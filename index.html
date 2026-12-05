@@ -1,0 +1,407 @@
+[٥‏/١٢، ٩:٥٣ م] مًکْأّفُـحً🚶‍♂️🚶‍♂️💀: <!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#100910"><meta name="description" content="BRITTON — اختيارات أنيقة بتجربة تسوق سهلة">
+<title>BRITTON | بريتون</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="announcement">BRITTON • أناقة مختارة وتجربة تسوق سهلة</div>
+<header class="topbar">
+ <a class="brand" href="index.html">BRITTON <small>STYLE • QUALITY • CARE</small></a>
+ <div class="head-actions"><button id="searchBtn" class="round" aria-label="بحث">⌕</button><button id="cartBtn" class="cart-button">السلة <b id="cartCount">0</b></button></div>
+</header>
+<main class="wrap">
+ <section class="hero">
+  <div><span class="eyebrow">مرحباً بك في بريتون</span><h1>تفاصيل تصنع<br><em>الفرق.</em></h1>
+  <p>اكتشف تشكيلة مختارة من الساعات والإكسسوارات والهدايا، بتجربة تسوق أنيقة وسهلة من هاتفك.</p>
+  <a class="primary" href="#products">اكتشف المنتجات</a></div>
+  <div class="hero-art"><span class="hero-mark">B</span><span class="hero-caption">THE ART OF STYLE</span></div>
+ </section>
+ <section class="benefits"><div>✦ <b>اختيارات أنيقة</b><small>تشكيلة قابلة للتجدد</small></div><div>◇ <b>تجربة سهلة</b><small>تسوق من هاتفك</small></div><div>♡ <b>نهتم بتفاصيلك</b><small>خدمة عملاء واضحة</small></div></section>
+ <section id="searchPanel" class="search-panel hidden"><input id="searchInput" placeholder="ابحث عن منتج..."></section>
+ <section class="section" id="categoriesSection"><div class="section-head"><div><span class="eyebrow">تصفّح حسب ذوقك</span><h2>الأقسام</h2></div></div><div id="categoryStrip" class="category-strip"></div></section>
+ <section class="section" id="products"><div class="section-head"><div><span class="eyebrow">مختارات بريتون</span><h2 id="productsTitle">منتجاتنا</h2></div><select id="categoryFilter"><option value="">كل الأقسام</option></select></div><div id="productGrid" class="product-grid"><p class="muted">جارٍ تحميل المنتجات...</p></div></section>
+ <section class="about" id="about"><span class="eyebrow">قصتنا</span><h2>من نحن</h2><p>BRITTON متجر يهدف إلى تقديم تجربة تسوق مريحة ومنظمة، تجمع بين الاختيارات الأنيقة وسهولة الوصول إلى تفاصيل المنتجات. نؤمن أن التفاصيل الصغيرة تصنع تجربة مختلفة، ونعمل على تطوير تشكيلتنا وخدمتنا باستمرار.</p></section>
+</main>
+<footer>© <span id="year"></span> BRITTON — جميع الحقوق محفوظة</footer>
+<nav class="bottom-nav"><a href="index.html" class="active">⌂<small>الرئيسية</small></a><a href="#categoriesSection">◉<small>الأقسام</small></a><a href="#about">♡<small>من نحن</small></a><button id="navCart">▣<small>السلة</small></button><a href="#account">◎<small>حسابي</small></a></nav>
+<div id="cartDrawer" class="drawer hidden"><div class="drawer-head"><h2>سلة المشتريات</h2><button id="closeCart" class="round">✕</button></div><div id="cartItems"></div><div class="total"><span>الإجمالي</span><b id="cartTotal">0 ر.س</b></div><button id="checkoutBtn" class="primary wide">إتمام الطلب</button><p class="hint">لن يتم طلب معلومات الدفع داخل هذا النموذج.</p></div>
+<div id="checkoutModal" class="modal hidden"><div class="modal-card"><div class="drawer-head"><h2>بيانات التوصيل</h2><button id="closeCheckout" class="round">✕</button></div><form id="checkoutForm">
+<label>الاسم الكامل<input name="name" required></label><label>رقم الهاتف<input name="phone" inputmode="tel" required></label><label>المدينة<input name="city" required></label><label>الحي<input name="district" required></label><label>العنوان الوطني<input name="nationalAddress"></label><label>العنوان التفصيلي<textarea name="address" required rows="3"></textarea></label><button class="primary wide" type="submit">تأكيد الطلب وإصدار الفاتورة</button></form><div id="orderResult"></div></div></div>
+<div id="toast" class="toast"></div>
+<script type="module" src="store.js"></script>
+</body></html>
+[٥‏/١٢، ٩:٥٣ م] مًکْأّفُـحً🚶‍♂️🚶‍♂️💀: <!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>BRITTON | بريتون</title>
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+  /* 🎨 الألوان الخاصة بك */
+  :root {
+    --primary: #03060C; /* الخلفية الأساسية */
+    --secondary: #151A2D; /* لون الكروت */
+    --accent: #020D28; 
+    --button: #0A276F; /* لون الأزرار */
+    --button-glow: rgba(10, 39, 111, 0.6);
+    --text: #FFFFFF;
+    --text-muted: #8E97A8;
+    --gold: #D4AF37; /* لون ذهبي للتقييمات والتاج */
+    --border: rgba(255, 255, 255, 0.1);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Almarai', sans-serif; -webkit-tap-highlight-color: transparent; }
+  
+  body { background-color: var(--primary); color: var(--text); padding-bottom: 80px; overflow-x: hidden; }
+  
+  /* 🌟 الشريط العلوي */
+  .topbar { display: flex; justify-content: space-between; align-items: center; padding: 15px 20px; background: rgba(3, 6, 12, 0.9); backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 100; border-bottom: 1px solid var(--border); }
+  .menu-icon, .top-actions { display: flex; align-items: center; gap: 15px; font-size: 20px; cursor: pointer; }
+  .brand { text-align: center; }
+  .brand h1 { font-size: 22px; font-weight: 800; letter-spacing: 2px; display: flex; align-items: center; justify-content: center; gap: 5px; }
+  .brand h1 span { font-size: 14px; color: var(--gold); }
+  .brand small { display: block; font-size: 10px; color: var(--text-muted); letter-spacing: 1px; }
+
+  /* 📱 الحاويات والصفحات */
+  .page-view { display: none; animation: fadeIn 0.4s ease; padding: 15px; max-width: 600px; margin: auto; }
+  .page-view.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* 🖼️ الصفحة الرئيسية (Hero) */
+  .hero { position: relative; border-radius: 20px; overflow: hidden; height: 300px; display: flex; flex-direction: column; justify-content: center; padding: 20px; background: linear-gradient(to left, rgba(3,6,12,0.9), rgba(3,6,12,0.2)), url('https://images.unsplash.com/photo-1518104593124-ac2e82a5eb9b?q=80&w=1000&auto=format&fit=crop') center/cover; }
+  .hero h2 { font-size: 32px; font-weight: 800; margin-bottom: 5px; }
+  .hero p { font-size: 14px; color: #ccc; margin-bottom: 20px; }
+  .hero-btn { background: var(--button); color: white; padding: 10px 20px; border-radius: 25px; text-decoration: none; font-weight: bold; width: fit-content; display: flex; align-items: center; gap: 8px; box-shadow: 0 4px 15px var(--button-glow); border: 1px solid rgba(255,255,255,0.1); }
+  
+  /* المميزات */
+  .features { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 15px; text-align: center; font-size: 10px; color: var(--text-muted); }
+  .features div { background: var(--secondary); padding: 10px 5px; border-radius: 12px; border: 1px solid var(--border); }
+  .features i { display: block; font-size: 20px; margin-bottom: 5px; color: #fff; }
+
+  /* كارت الخصم */
+  .discount-card { background: linear-gradient(45deg, var(--accent), var(--secondary)); border-radius: 20px; padding: 20px; display: flex; justify-content: space-between; align-items: center; margin-top: 20px; border: 1px solid var(--border); }
+  .discount-card h3 { font-size: 18px; }
+  .discount-card .percent { font-size: 40px; font-weight: 800; color: var(--gold); }
+
+  /* 📑 صفحة الأقسام */
+  .search-bar { background: var(--secondary); border-radius: 15px; padding: 12px 15px; display: flex; align-items: center; gap: 10px; margin-bottom: 20px; border: 1px solid var(--border); }
+  .search-bar input { background: none; border: none; color: white; width: 100%; outline: none; font-family: inherit; }
+  
+  .categories-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+  .cat-card { background: var(--secondary); border-radius: 15px; overflow: hidden; border: 1px solid var(--border); position: relative; height: 140px; cursor: pointer; }
+  .cat-card img { width: 100%; height: 100%; object-fit: cover; opacity: 0.6; }
+  .cat-card h4 { position: absolute; bottom: 15px; width: 100%; text-align: center; font-size: 14px; font-weight: bold; text-shadow: 0 2px 5px rgba(0,0,0,0.8); }
+
+  /* 🛒 صفحة المنتج (تظهر عند الضغط) */
+  .product-details { display: none; }
+  .product-details.active { display: block; }
+  .product-image-large { width: 100%; height: 350px; background: var(--secondary); border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 100px; border: 1px solid var(--border); }
+  .product-title { font-size: 24px; font-weight: bold; margin: 15px 0 5px; }
+  .rating { color: var(--gold); font-size: 14px; margin-bottom: 10px; display: flex; align-items: center; gap: 5px; }
+  .price-row { display: flex; align-items: center; gap: 15px; margin: 15px 0; }
+  .price-new { font-size: 28px; font-weight: 800; color: #fff; }
+  .price-old { font-size: 16px; text-decoration: line-through; color: var(--text-muted); }
+  .discount-badge { background: var(--button); color: white; padding: 3px 8px; border-radius: 5px; font-size: 12px; }
+  
+  .add-to-cart-row { display: flex; gap: 10px; margin-top: 20px; }
+  .qty-selector { display: flex; align-items: center; background: var(--secondary); border-radius: 10px; border: 1px solid var(--border); }
+  .qty-selector button { background: none; border: none; color: white; font-size: 20px; width: 40px; height: 50px; cursor: pointer; }
+  .qty-selector span { width: 30px; text-align: center; font-weight: bold; }
+  .btn-primary { background: var(--button); color: white; border: none; border-radius: 10px; flex: 1; font-weight: bold; font-size: 16px; cursor: pointer; display: flex; justify-content: center; align-items: center; gap: 10px; box-shadow: 0 4px 15px var(--button-glow); }
+
+  /* 💳 صفحة إتمام الطلب (Checkout) */
+  .checkout-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+  .checkout-header h2 { font-size: 20px; }
+  
+  .stepper { display: flex; justify-content: space-between; align-items: center; position: relative; margin-bottom: 30px; padding: 0 10px; }
+  .stepper::before { content: ''; position: absolute; top: 15px; left: 40px; right: 40px; height: 2px; background: var(--border); z-index: 1; }
+  .step { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 5px; }
+  .step-circle { width: 30px; height: 30px; border-radius: 50%; background: var(--secondary); border: 2px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: bold; color: var(--text-muted); }
+  .step.active .step-circle { background: var(--button); border-color: #4A7BFF; color: white; box-shadow: 0 0 10px var(--button-glow); }
+  .step span { font-size: 12px; color: var(--text-muted); }
+  .step.active span { color: white; }
+
+  .form-section { margin-bottom: 25px; }
+  .form-section h3 { font-size: 16px; margin-bottom: 15px; }
+  .input-group { position: relative; margin-bottom: 12px; }
+  .input-group i { position: absolute; right: 15px; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 18px; }
+  .input-group input, .input-group textarea { width: 100%; background: var(--secondary); border: 1px solid var(--border); padding: 15px 45px 15px 15px; border-radius: 12px; color: white; font-family: inherit; font-size: 14px; }
+  .input-group input:focus, .input-group textarea:focus { border-color: var(--button); outline: none; }
+
+  .payment-method { background: rgba(10, 39, 111, 0.2); border: 1px solid var(--button); padding: 15px; border-radius: 12px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; }
+  .payment-method .radio { width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--text-muted); display: flex; align-items: center; justify-content: center; }
+  .payment-method.selected .radio { border-color: #4A7BFF; }
+  .payment-method.selected .radio::after { content: ''; width: 10px; height: 10px; background: #4A7BFF; border-radius: 50%; box-shadow: 0 0 8px #4A7BFF; }
+  .payment-info { display: flex; align-items: center; gap: 10px; font-size: 14px; }
+
+  .total-row { display: flex; justify-content: space-between; align-items: center; margin: 25px 0; font-size: 18px; font-weight: bold; }
+  .total-price { font-size: 24px; color: #fff; }
+  
+  .btn-confirm { width: 100%; background: linear-gradient(90deg, #0A276F, #204193); color: white; border: none; padding: 18px; border-radius: 12px; font-size: 18px; font-weight: bold; cursor: pointer; box-shadow: 0 4px 20px var(--button-glow); display: flex; justify-content: center; align-items: center; gap: 10px; }
+
+  /* 🧭 الشريط السفلي */
+  .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(3, 6, 12, 0.95); backdrop-filter: blur(10px); display: flex; justify-content: space-around; padding: 12px 0; border-top: 1px solid var(--border); z-index: 100; }
+  .nav-item { color: var(--text-muted); text-decoration: none; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; cursor: pointer; transition: 0.3s; }
+  .nav-item svg { width: 24px; height: 24px; fill: currentColor; }
+  .nav-item.active { color: #4A7BFF; }
+
+  /* أدوات مساعدة */
+  .hidden { display: none !important; }
+  .back-btn { font-size: 24px; cursor: pointer; color: white; margin-bottom: 15px; display: inline-block; }
+</style>
+</head>
+<body>
+
+<!-- 🌟 الشريط العلوي -->
+<header class="topbar">
+  <div class="menu-icon">☰</div>
+  <div class="brand">
+    <h1><span>♛</span> BRITTON <span>♛</span></h1>
+    <small>لألعاب الزوجين الفاخرة</small>
+  </div>
+  <div class="top-actions">
+    <span>🔍</span>
+    <span>♡</span>
+    <span onclick="showPage('cart-view')" style="position:relative;">🛍️ <span id="cartBadge" style="position:absolute; top:-5px; right:-10px; background:var(--button); font-size:10px; padding:2px 6px; border-radius:50%;">0</span></span>
+  </div>
+</header>
+
+<main>
+  <!-- 1️⃣ الصفحة الرئيسية -->
+  <div id="home-view" class="page-view active">
+    <div class="hero">
+      <h2>بريتون<br>BRITTON</h2>
+      <p>ألعاب زوجية فاخرة<br>للتغيير الممتع وإحياء الشغف</p>
+      <a href="#" onclick="showPage('categories-view')" class="hero-btn">تسوق الآن ←</a>
+    </div>
+
+    <div class="features">
+      <div><i>🔒</i> تغليف سري</div>
+      <div><i>🛡️</i> أصلي 100%</div>
+      <div><i>🚚</i> شحن سريع</div>
+      <div><i>✨</i> جودة عالية</div>
+    </div>
+
+    <div class="discount-card">
+      <div>
+        <h3>خصومات تصل إلى</h3>
+        <p style="font-size:12px; color:var(--text-muted);">على مجموعة مختارة</p>
+      </div>
+      <div class="percent">30%</div>
+    </div>
+  </div>
+
+  <!-- 2️⃣ صفحة الأقسام -->
+  <div id="categories-view" class="page-view">
+    <div class="search-bar">
+      <span>🔍</span>
+      <input type="text" placeholder="ابحث عن منتج أو رقم منتج ...">
+    </div>
+    <h2 style="font-size:18px; margin-bottom:15px; display:flex; align-items:center; gap:8px;"><span style="width:8px; height:8px; background:#4A7BFF; border-radius:50%; display:inline-block;"></span> جميع الأقسام</h2>
+    
+    <div class="categories-grid">
+      <div class="cat-card" onclick="showProduct()">
+        <img src="https://images.unsplash.com/photo-1598880940080-ff9a29891b85?q=80&w=500&auto=format&fit=crop" alt="الألعاب">
+        <h4>الألعاب الزوجية</h4>
+      </div>
+      <div class="cat-card">
+        <img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?q=80&w=500&auto=format&fit=crop" alt="لانجيري">
+        <h4>لانجيري وملابس</h4>
+      </div>
+      <div class="cat-card">
+        <img src="https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?q=80&w=500&auto=format&fit=crop" alt="زيوت">
+        <h4>زيوت ومنتجات</h4>
+      </div>
+      <div class="cat-card">
+        <img src="https://images.unsplash.com/photo-1599839619722-39751411ea63?q=80&w=500&auto=format&fit=crop" alt="أكسسوارات">
+        <h4>أكسسوارات</h4>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3️⃣ صفحة تفاصيل المنتج (تظهر عند اختيار منتج) -->
+  <div id="product-view" class="page-view">
+    <div class="back-btn" onclick="showPage('categories-view')">↩ رجوع للأقسام</div>
+    
+    <div class="product-image-large">
+      🐰 <!-- رمز مؤقت للصورة -->
+    </div>
+    
+    <h1 class="product-title">أرنب الهزاز المتطور</h1>
+    
+    <div class="rating">
+      <span>★★★★★</span> 4.9 (256 تقييم)
+    </div>
+    
+    <p style="color:var(--text-muted); font-size:14px; line-height:1.6; margin-bottom:15px;">
+      مصمم لتجربة استثنائية، هزاز لاسلكي بغطاء من السيليكون الطبي الآمن، يتميز بـ 10 سرعات مختلفة مع ريموت كنترول للتحكم عن بعد، مقاوم للماء تماماً وسهل التنظيف.
+    </p>
+    
+    <div class="price-row">
+      <span class="price-new">349 ر.س</span>
+      <span class="price-old">499 ر.س</span>
+      <span class="discount-badge">خصم 30%</span>
+    </div>
+
+    <div class="add-to-cart-row">
+      <div class="qty-selector">
+        <button>-</button>
+        <span>1</span>
+        <button>+</button>
+      </div>
+      <button class="btn-primary" onclick="addToCart()">🛒 أضف إلى السلة</button>
+    </div>
+  </div>
+
+  <!-- 4️⃣ صفحة إتمام الطلب (Checkout) المطابقة للصورة -->
+  <div id="checkout-view" class="page-view">
+    <div class="checkout-header">
+      <span class="back-btn" onclick="showPage('cart-view')">←</span>
+      <h2>إتمام الطلب</h2>
+      <span style="font-size:20px; cursor:pointer;">☰</span>
+    </div>
+
+    <!-- شريط التقدم 1-2-3 -->
+    <div class="stepper">
+      <div class="step active">
+        <div class="step-circle">1</div>
+        <span>معلومات الشحن</span>
+      </div>
+      <div class="step">
+        <div class="step-circle">2</div>
+        <span>طريقة الدفع</span>
+      </div>
+      <div class="step">
+        <div class="step-circle">3</div>
+        <span>تأكيد الطلب</span>
+      </div>
+    </div>
+
+    <!-- معلومات التوصيل -->
+    <div class="form-section">
+      <h3>معلومات التوصيل</h3>
+      
+      <div class="input-group">
+        <i>👤</i>
+        <input type="text" placeholder="الاسم بالكامل">
+      </div>
+      
+      <div class="input-group">
+        <i>📞</i>
+        <input type="tel" placeholder="رقم الجوال">
+      </div>
+      
+      <div class="input-group">
+        <i>📍</i>
+        <input type="text" placeholder="المدينة">
+      </div>
+      
+      <div class="input-group">
+        <i>🏠</i>
+        <textarea rows="2" placeholder="العنوان التفصيلي"></textarea>
+      </div>
+    </div>
+
+    <!-- طريقة الدفع -->
+    <div class="form-section">
+      <h3>طريقة الدفع</h3>
+      <div class="payment-method selected">
+        <div class="payment-info">
+          <span>💵</span>
+          <div>
+            <div style="font-weight:bold; font-size:14px;">الدفع عند الاستلام</div>
+            <div style="font-size:12px; color:var(--text-muted);">ادفع نقداً عند استلام طلبك</div>
+          </div>
+        </div>
+        <div class="radio"></div>
+      </div>
+    </div>
+
+    <!-- الإجمالي والزر النهائي -->
+    <div class="total-row">
+      <span>إجمالي الطلب</span>
+      <span class="total-price">349 ر.س</span>
+    </div>
+
+    <button class="btn-confirm">
+      ← تأكيد الطلب
+    </button>
+  </div>
+
+  <!-- 5️⃣ صفحة السلة -->
+  <div id="cart-view" class="page-view">
+    <h2 style="margin-bottom:20px;">سلة المشتريات</h2>
+    <div style="background:var(--secondary); padding:15px; border-radius:15px; display:flex; gap:15px; align-items:center; margin-bottom:20px; border:1px solid var(--border);">
+      <div style="width:60px; height:60px; background:var(--primary); border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:30px;">🐰</div>
+      <div style="flex:1;">
+        <h4 style="margin-bottom:5px;">أرنب الهزاز المتطور</h4>
+        <div style="color:#4A7BFF; font-weight:bold;">349 ر.س</div>
+      </div>
+    </div>
+    
+    <div class="total-row">
+      <span>الإجمالي</span>
+      <span class="total-price">349 ر.س</span>
+    </div>
+    
+    <button class="btn-confirm" onclick="showPage('checkout-view')">
+      إتمام الطلب ←
+    </button>
+  </div>
+</main>
+
+<!-- 🧭 الشريط السفلي -->
+<nav class="bottom-nav">
+  <a class="nav-item active" onclick="showPage('home-view')" id="nav-home">
+    <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+    الرئيسية
+  </a>
+  <a class="nav-item" onclick="showPage('categories-view')" id="nav-cat">
+    <svg viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>
+    الأقسام
+  </a>
+  <a class="nav-item" onclick="showPage('cart-view')" id="nav-cart">
+    <svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg>
+    السلة
+  </a>
+  <a class="nav-item" onclick="alert('قريباً')">
+    <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+    المفضلة
+  </a>
+</nav>
+
+<script>
+  // إدارة التنقل بين الصفحات
+  function showPage(pageId) {
+    // إخفاء كل الصفحات
+    document.querySelectorAll('.page-view').forEach(page => page.classList.remove('active'));
+    // إظهار الصفحة المطلوبة
+    document.getElementById(pageId).classList.add('active');
+    // تحديث الشريط السفلي
+    document.querySelectorAll('.nav-item').forEach(nav => nav.classList.remove('active'));
+    if(pageId === 'home-view') document.getElementById('nav-home').classList.add('active');
+    if(pageId === 'categories-view') document.getElementById('nav-cat').classList.add('active');
+    if(pageId === 'cart-view') document.getElementById('nav-cart').classList.add('active');
+    
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // الانتقال لصفحة المنتج
+  function showProduct() {
+    showPage('product-view');
+  }
+
+  // إضافة للسلة (تجريبي)
+  let cartCount = 0;
+  function addToCart() {
+    cartCount++;
+    document.getElementById('cartBadge').innerText = cartCount;
+    alert('تمت إضافة المنتج إلى السلة بنجاح!');
+  }
+</script>
+
+</body>
+</html>
