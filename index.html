@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#100910">
+  <meta name="description" content="BRITTON بريتون — متجر أنيق بتجربة تسوق تحترم الخصوصية.">
+  <title>BRITTON | بريتون</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#home"><span class="brand-mark">B</span><span><b>BRITTON</b><small>بريتون</small></span></a>
+  <nav class="desktop-nav"><a href="#home">الرئيسية</a><a href="#categories">الأقسام</a><a href="#products">المنتجات</a><a href="#about">من نحن</a></nav>
+  <div class="top-actions"><button class="icon-btn" id="searchBtn" aria-label="بحث">⌕</button><button class="icon-btn cart-open" id="cartBtn" aria-label="السلة">السلة <i id="cartCount">0</i></button></div>
+</header>
+<main>
+<section class="hero" id="home">
+  <div class="hero-copy"><span class="eyebrow">BRITTON · PRIVATE SHOPPING</span><h1>تفاصيل تصنع<br><em>لحظات أجمل</em></h1>
+  <p>وجهتك لعالم من الرومانسية والمرح لكسر روتين الحياة الزوجية، مع تجربة تسوق راقية تراعي خصوصيتك.</p>
+  <a class="primary-btn" href="#products">تسوّق الآن <span>←</span></a>
+  <div class="hero-note"><span></span> تغليف سري · خصوصية تامة · تجربة موثوقة</div></div>
+  <div class="hero-art"><div class="halo"></div><div class="hero-monogram">B<span>BRITTON</span><small>بريتون</small></div></div>
+</section>
+<section class="benefits">
+  <div><b>خصوصية تامة</b><small>تغليف سري يحافظ على خصوصيتك</small></div>
+  <div><b>اختيارات منتقاة</b><small>تشكيلة مختارة بعناية</small></div>
+  <div><b>طلب سهل</b><small>خطوات واضحة حتى تأكيد الطلب</small></div>
+</section>
+<section class="section" id="categories"><div class="section-head"><div><span class="eyebrow">DISCOVER</span><h2>تصفّح الأقسام</h2></div><span class="muted">اكتشف التشكيلة</span></div><div id="categoryGrid" class="category-grid"><p class="empty">جارٍ تحميل الأقسام…</p></div></section>
+<section class="section products-section" id="products"><div class="section-head"><div><span class="eyebrow">THE COLLECTION</span><h2 id="productsTitle">منتجات بريتون</h2></div><div class="product-tools"><input id="searchInput" type="search" placeholder="ابحث عن منتج…"><select id="categoryFilter"><option value="">كل الأقسام</option></select></div></div><div id="productGrid" class="product-grid"><p class="empty">جارٍ تحميل المنتجات…</p></div></section>
+<section class="about" id="about"><span class="eyebrow">OUR STORY</span><h2>تجربة تهتم بالتفاصيل</h2><p>انطلق متجر بريتون من فكرة بسيطة: أن كل علاقة زوجية تستحق لحظات متجددة من البهجة، القرب، والمرح بعيداً عن ضغوط الحياة اليومية. نحن لا نبيع مجرد منتجات، بل نهتم بتقديم تجربة مميزة تجمع بين الاختيار الأنيق والخصوصية، مع التزامنا بالتغليف السري وخدمة العملاء الواضحة لتكون تجربتك معنا مريحة من لحظة الطلب وحتى الاستلام.</p></section>
+</main>
+<footer><b>BRITTON | بريتون</b><span>© <span id="year"></span> جميع الحقوق محفوظة</span><a href="./admin.html">دخول الإدارة</a></footer>
+<nav class="mobile-nav"><a href="#home">الرئيسية</a><a href="#categories">الأقسام</a><a href="#products">المنتجات</a><button id="mobileCart">السلة <i id="mobileCartCount">0</i></button></nav>
+<div class="drawer-backdrop" id="drawerBackdrop"></div>
+<aside class="cart-drawer" id="cartDrawer"><div class="drawer-head"><h3>سلة التسوق</h3><button id="closeCart" class="icon-btn">✕</button></div><div id="cartItems" class="cart-items"><p class="empty">السلة فارغة</p></div><div class="cart-bottom"><div class="total-line"><span>الإجمالي</span><b id="cartTotal">0 ر.س</b></div><button class="primary-btn full" id="checkoutBtn">إتمام الطلب</button></div></aside>
+<div class="modal-backdrop" id="checkoutModal"><div class="checkout-modal"><button id="closeCheckout" class="modal-close">✕</button><span class="eyebrow">CHECKOUT</span><h2>بيانات التوصيل</h2><form id="checkoutForm">
+<label>الاسم الكامل<input name="customerName" required autocomplete="name"></label>
+<label>رقم الهاتف<input name="phone" required inputmode="tel" autocomplete="tel"></label>
+<label>المحافظة / المدينة<input name="city" required></label>
+<label>الحي<input name="district" required></label>
+<label>العنوان الوطني<input name="nationalAddress"></label>
+<label>تفاصيل العنوان<textarea name="address" rows="2" required></textarea></label>
+<p class="form-hint">سيتم إرسال طلبك إلى المتجر عبر قاعدة البيانات. لا تدخل بيانات دفع إلكتروني في هذا النموذج.</p>
+<button class="primary-btn full" type="submit">تأكيد الطلب</button><p id="orderResult" class="form-hint" role="status"></p>
+</form></div></div>
+<div class="toast" id="toast"></div>
+<script type="module" src="./store.js"></script>
+</body></html>
